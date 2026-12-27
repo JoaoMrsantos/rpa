@@ -2,7 +2,8 @@
 
 Instalação:
     pip install -U "yt-dlp[default]"
-    ffmpeg no PATH (necessário para MP3 e para qualidades acima de 360p/720p)
+    ffmpeg no PATH (necessário para MP3 e para qualidades altas)
+    Deno ou Node.js 22+ no PATH (o yt-dlp usa para ler os formatos do YouTube)
 
 Uso:
     python baixar_video_youtube.py URL
@@ -25,6 +26,7 @@ def montar_opcoes(pasta, qualidade=None, audio=False, playlist=False):
     opcoes = {
         "outtmpl": str(Path(pasta) / "%(title).150B [%(id)s].%(ext)s"),
         "noplaylist": not playlist,
+        "js_runtimes": {"deno": {}, "node": {}},
     }
 
     if audio:
